@@ -1,0 +1,183 @@
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap");
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/*
+  Artel — «Артель», артель мастеров.
+  Эстетика: русский конструктивизм / авангард 1920-х (Родченко, Эль Лисицкий).
+  Костяная бумага, чёрная типографика, сигнальный красный, жирный узкий гротеск,
+  диагонали, геометрия, моноширинные метки, крупные индексы.
+*/
+
+@theme static {
+  --font-sans: "Golos Text", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Oswald", "Golos Text", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Сигнальный красный — основной акцент */
+  --color-red-50: #fdecea;
+  --color-red-100: #fbd2ce;
+  --color-red-200: #f5a39b;
+  --color-red-300: #ee6d61;
+  --color-red-400: #e53e2f;
+  --color-red-500: #d92518;
+  --color-red-600: #bb1a10;
+  --color-red-700: #97150d;
+  --color-red-800: #7a140d;
+  --color-red-900: #5f130d;
+  --color-red-950: #350705;
+
+  /* Кость / чернила */
+  --color-bone-50: #f7f3e9;
+  --color-bone-100: #ece5d3;
+  --color-bone-200: #d9cfb5;
+  --color-bone-300: #bcae8c;
+  --color-bone-400: #938870;
+  --color-bone-500: #6c6453;
+  --color-bone-600: #4d4738;
+  --color-bone-700: #353024;
+  --color-bone-800: #211e16;
+  --color-bone-900: #15120c;
+  --color-bone-950: #0a0805;
+}
+
+:root {
+  --ui-radius: 0rem;
+
+  --ui-bg: #ece4d1;
+  --ui-bg-muted: #e2d9c1;
+  --ui-bg-elevated: #f4efe2;
+  --ui-bg-accented: #d6cbac;
+  --ui-bg-inverted: #15120c;
+
+  --ui-text-dimmed: #8a806a;
+  --ui-text-muted: #5b5443;
+  --ui-text-toned: #38332680;
+  --ui-text-toned: #3a3526;
+  --ui-text: #15120c;
+  --ui-text-highlighted: #0a0805;
+  --ui-text-inverted: #f4efe2;
+
+  /* жёсткие чёрные линии */
+  --ui-border: #15120c;
+  --ui-border-muted: #c9bd9d;
+  --ui-border-accented: #15120c;
+  --ui-border-inverted: #15120c;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ui-bg);
+}
+
+/* лёгкая печатная зернистость — позади всего контента */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.4;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: transparent;
+    color: var(--ui-text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Заголовки — узкий жирный гротеск, верхний регистр */
+  .font-display,
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    line-height: 0.92;
+    color: var(--ui-text-highlighted);
+  }
+
+  /* Моноширинная «техническая» метка */
+  .mono {
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-red-600);
+  }
+
+  /* жирная линейка */
+  .rule {
+    height: 3px;
+    background: var(--color-bone-900);
+  }
+}
+
+/* ---------- Конструктивистские детали ---------- */
+
+::selection {
+  background: var(--color-red-500);
+  color: #f4efe2;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-bone-900) transparent;
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-bone-900);
+  border: 4px solid var(--ui-bg);
+}
+
+/* диагональная штриховка-плашка */
+.stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-red-500) 0 10px,
+    transparent 10px 20px
+  );
+}
+
+.stripes-dark {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-bone-900) 0 10px,
+    transparent 10px 20px
+  );
+}
+
+/* вертикальная подпись */
+.vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* появление «штамповкой» */
+@keyframes artel-stamp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.artel-rise {
+  animation: artel-stamp 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}

@@ -1,0 +1,21 @@
+# Render Blueprint — бесплатный деплой Artel.
+# Создаёт один web-сервис из Dockerfile. База — внешняя (Neon), задаётся
+# переменной DATABASE_URL в дашборде Render.
+services:
+  - type: web
+    name: artel
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      # Секрет сессии (nuxt-auth-utils). Render сгенерирует случайное значение.
+      - key: NUXT_SESSION_PASSWORD
+        generateValue: true
+      # Строка подключения к Neon — вставить вручную в дашборде.
+      - key: DATABASE_URL
+        sync: false
+      - key: NODE_ENV
+        value: production

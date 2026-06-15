@@ -1,0 +1,10 @@
+node_modules
+.nuxt
+.output
+.git
+.env
+uploads
+*.log
+.DS_Store
+.moon/cache
+.moon/docker

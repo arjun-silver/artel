@@ -1,0 +1,15 @@
+pre-commit:
+  parallel: true
+  commands:
+    eslint:
+      glob: "*.{cjs,js,ts,json,md,yaml,toml}"
+      run: bunx --no-install eslint --fix {staged_files}
+      stage_fixed: true
+    stylelint:
+      glob: "*.{css,scss}"
+      run: bunx --no-install stylelint --fix {staged_files}
+      stage_fixed: true
+    vue:
+      glob: "*.vue"
+      run: bunx --no-install eslint --fix {staged_files} && bunx --no-install stylelint --fix {staged_files}
+      stage_fixed: true

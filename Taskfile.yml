@@ -1,0 +1,15 @@
+version: '3'
+
+tasks:
+  dev:
+    cmds:
+      - bun run dev
+  db:up:
+    cmds:
+      - bun run db up
+  db:rollback:
+    cmds:
+      - bun run db rollback
+  typecheck:
+    cmds:
+      - bun run build
