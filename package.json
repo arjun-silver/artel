@@ -10,10 +10,12 @@
     "db": "bun server/db/db-script.ts"
   },
   "dependencies": {
+    "@nuxt/ui": "4.8.2",
     "@trpc/client": "^11.1.2",
     "@trpc/server": "^11.1.2",
     "dotenv": "^16.4.7",
     "nuxt": "^4.0.0",
+    "nuxt-auth-utils": "0.5.29",
     "orchid-orm": "^1.43.0",
     "postgres": "^3.4.5",
     "pug": "^3.0.3",
