@@ -40,8 +40,8 @@ div(v-if="loggedIn")
   //- Заголовок-плакат
   div.flex.items-end.justify-between.gap-4.flex-wrap
     div
-      p.eyebrow // {{ isCreator ? 'Кабинет креатора' : 'Кабинет заказчика' }}
-      h1.mt-3(class="text-[3rem] sm:text-[4.5rem] leading-[0.88]")
+      p.eyebrow {{ isCreator ? 'Кабинет креатора' : 'Кабинет заказчика' }}
+      h1.mt-3(class="text-[3rem] sm:text-[4.5rem] leading-[0.95]")
         | Здравствуйте,
         br
         span(class="text-red-600") {{ greetingName }}
@@ -69,7 +69,7 @@ div(v-if="loggedIn")
 
 div(v-else)
   div.py-20.text-center
-    p.eyebrow // Артель творческих мастеров
+    p.eyebrow Артель творческих мастеров
     h1.mt-4(class="text-[3.5rem] sm:text-[6rem] leading-[0.85]")
       | Работа
       br

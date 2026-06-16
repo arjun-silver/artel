@@ -70,7 +70,7 @@ div.min-h-screen.grid(class="lg:grid-cols-[1fr_1.1fr]")
       div.flex.items-center.mb-12(class="lg:hidden gap-2.5")
         span.inline-block.bg-red-500(class="w-4 h-4")
         span.font-display.text-2xl АРТЕЛЬ
-      p.eyebrow // Регистрация
+      p.eyebrow Регистрация
       h1.mt-3(class="text-[3rem] leading-[0.9]") В артель
       div.rule.mt-6.mb-8(class="w-16")
 
@@ -121,7 +121,7 @@ div.min-h-screen.grid(class="lg:grid-cols-[1fr_1.1fr]")
       span.font-display.text-2xl(class="text-[#f4efe2]") АРТЕЛЬ
       span.inline-block.bg-red-500(class="w-4 h-4")
     div.relative.z-10
-      p.eyebrow(class="text-red-300") // соберись
+      p.eyebrow(class="text-red-300") соберись
       h1.mt-4(class="text-[4.5rem] leading-[0.86] text-[#f4efe2]")
         | Профиль.
         br

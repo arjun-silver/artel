@@ -59,7 +59,7 @@ div.min-h-screen.grid(class="lg:grid-cols-[1.1fr_1fr]")
       span.font-display.text-2xl(class="text-[#f4efe2]") АРТЕЛЬ
     span.vertical.absolute.font-mono.text-xs.uppercase.z-10(class="tracking-[0.3em] top-28 right-8 text-[#f4efe2]/70") Биржа труда · 1920
     div.relative.z-10
-      p.eyebrow(class="text-red-300") // труд + талант
+      p.eyebrow(class="text-red-300") труд + талант
       h1.mt-4(class="text-[4.5rem] leading-[0.86] text-[#f4efe2]")
         | Здесь
         br
@@ -82,7 +82,7 @@ div.min-h-screen.grid(class="lg:grid-cols-[1.1fr_1fr]")
       div.flex.items-center.mb-12(class="lg:hidden gap-2.5")
         span.inline-block.bg-red-500(class="w-4 h-4")
         span.font-display.text-2xl АРТЕЛЬ
-      p.eyebrow // Вход
+      p.eyebrow Вход
       h1.mt-3(class="text-[3rem] leading-[0.9]") С возвращением
       div.rule.mt-6.mb-8(class="w-16")
 
